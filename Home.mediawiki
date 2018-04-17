@@ -1,0 +1,203 @@
+<div class="scrollblock block-title">
+
+= git - petit guide =
+
+juste un petit guide pour bien démarrer avec git. no deep shit ;)
+
+[[File:./git%20-%20petit%20guide%20-%20no%20deep%20shit!_files/arrow.png]]
+
+</div>
+<span id="setup"></span>
+<div class="scrollblock block-setup">
+
+== installation ==
+
+[http://git-scm.com/download/mac Télécharger git pour Mac OSX]
+
+[http://msysgit.github.io/ Télécharger git pour Windows]
+
+[http://book.git-scm.com/2_installing_git.html Télécharger git pour Linux]
+
+
+</div>
+<span id="create"></span>
+<div class="scrollblock block-create">
+
+== créer un nouveau dépôt ==
+
+créez un nouveau dossier, ouvrez le et exécutez la commande<br />
+<code>git init</code><br />
+pour créer un nouveau dépôt.
+
+
+</div>
+<span id="checkout"></span>
+<div class="scrollblock block-checkout">
+
+== cloner un dépôt ==
+
+créez une copie de votre dépôt local en exécutant la commande<br />
+<code>git clone /path/to/repository</code><br />
+si vous utilisez un serveur distant, cette commande sera<br />
+<code>git clone username@host:/path/to/repository</code>
+
+
+</div>
+<span id="trees"></span>
+<div class="scrollblock block-trees">
+
+== arbres ==
+
+votre dépôt local est composé de trois &quot;arbres&quot; gérés par git. le premier est votre <code>espace de travail</code> qui contient réellement vos fichiers. le second est un <code>Index</code> qui joue un rôle d'espace de transit pour vos fichiers et enfin <code>HEAD</code> qui pointe vers la dernière validation que vous ayez faite.
+
+[[File:./git%20-%20petit%20guide%20-%20no%20deep%20shit!_files/trees.png]]
+
+</div>
+<span id="add"></span>
+<div class="scrollblock block-add">
+
+== ajouter &amp; valider ==
+
+Vous pouvez proposer un changement (l'ajouter à l''''Index''') en exécutant les commandes<br />
+<code>git add &lt;filename&gt;</code><br />
+<code>git add *</code><br />
+C'est la première étape dans un workflow git basique. Pour valider ces changements, utilisez<br />
+<code>git commit -m &quot;Message de validation&quot;</code><br />
+Le fichier est donc ajouté au '''HEAD''', mais pas encore dans votre dépôt distant.
+
+
+</div>
+<span id="push"></span>
+<div class="scrollblock block-remote">
+
+== envoyer des changements ==
+
+Vos changements sont maintenant dans le '''HEAD''' de la copie de votre dépôt local. Pour les envoyer à votre dépôt distant, exécutez la commande<br />
+<code>git push origin master</code><br />
+Remplacez ''master'' par la branche dans laquelle vous souhaitez envoyer vos changements.<br />
+<br />
+Si vous n'avez pas cloné votre dépôt existant et voulez le connecter à votre dépôt sur un serveur distant, vous devez l'ajouter avec<br />
+<code>git remote add origin &lt;server&gt;</code><br />
+Maintenant, vous pouvez envoyer vos changements vers le serveur distant sélectionné<br />
+
+
+
+</div>
+<span id="branching"></span>
+<div class="scrollblock block-branching">
+
+== branches ==
+
+Les branches sont utilisées pour développer des fonctionnalités isolées des autres. La branche ''master'' est la branche par défaut quand vous créez un dépôt. Utilisez les autres branches pour le développement et fusionnez ensuite à la branche principale quand vous avez fini.
+
+[[File:./git%20-%20petit%20guide%20-%20no%20deep%20shit!_files/branches.png]]
+créer une nouvelle branche nommée &quot;feature_x&quot; et passer dessus pour l'utiliser<br />
+<code>git checkout -b feature_x</code><br />
+retourner sur la branche principale<br />
+<code>git checkout master</code><br />
+et supprimer la branche<br />
+<code>git branch -d feature_x</code><br />
+une branche n'est ''pas disponible pour les autres'' tant que vous ne l'aurez pas envoyée vers votre dépôt distant<br />
+<code>git push origin &lt;branch&gt;</code>
+
+
+</div>
+<span id="update"></span>
+<div class="scrollblock block-merging">
+
+== mettre à jour &amp; fusionner ==
+
+pour mettre à jour votre dépôt local vers les dernières validations, exécutez la commande<br />
+<code>git pull</code><br />
+dans votre espace de travail pour ''récupérer'' et ''fusionner'' les changements distants.<br />
+pour fusionner une autre branche avec la branche active (par exemple master), utilisez<br />
+<code>git merge &lt;branch&gt;</code><br />
+dans les deux cas, git tente d'auto-fusionner les changements. Malheureusement, ça n'est pas toujours possible et résulte par des ''conflits''. Vous devez alors régler ces ''conflits'' manuellement en éditant les fichiers indiqués par git. Après l'avoir fait, vous devez les marquer comme fusionnés avec<br />
+<code>git add &lt;filename&gt;</code><br />
+après avoir fusionné les changements, vous pouvez en avoir un aperçu en utilisant<br />
+<code>git diff &lt;source_branch&gt; &lt;target_branch&gt;</code>
+
+
+</div>
+<span id="tagging"></span>
+<div class="scrollblock block-tagging">
+
+== tags ==
+
+il est recommandé de créer des tags pour les releases de programmes. c'est un concept connu, qui existe aussi dans SVN. Vous pouvez créer un tag nommé ''1.0.0'' en exécutant la commande<br />
+<code>git tag 1.0.0 1b2e1d63ff</code><br />
+le ''1b2e1d63ff'' désigne les 10 premiers caractères de l'identifiant du changement que vous voulez référencer avec ce tag. Vous pouvez obtenir cet identifiant avec<br />
+<code>git log</code><br />
+vous pouvez utiliser moins de caractères de cet identifiant, il doit juste rester unique.
+
+
+</div>
+<span id="checkout-replace"></span>
+<div class="scrollblock block-checkout-replace">
+
+== remplacer les changements locaux ==
+
+Dans le cas où vous auriez fait quelque chose de travers (ce qui bien entendu n'arrive jamais ;) vous pouvez annuler les changements locaux en utilisant cette commande<br />
+<code>git checkout -- &lt;filename&gt;</code><br />
+cela remplacera les changements dans votre arbre de travail avec le dernier contenu du HEAD. Les changements déjà ajoutés à l'index, aussi bien les nouveaux fichiers, seront gardés.
+
+Si à la place vous voulez supprimer tous les changements et validations locaux, récupérez le dernier historique depuis le serveur et pointez la branche principale locale dessus comme ceci<br />
+<code>git fetch origin</code><br />
+<code>git reset --hard origin/master</code>
+
+
+</div>
+<span id="hints"></span>
+<div class="scrollblock block-hints">
+
+== conseils utiles ==
+
+Interface git incluse<br />
+<code>gitk</code><br />
+utiliser des couleurs dans la sortie de git<br />
+<code>git config color.ui true</code><br />
+afficher le journal sur une seule ligne pour chaque validation<br />
+<code>git config format.pretty oneline</code><br />
+utiliser l'ajout interactif<br />
+<code>git add -i</code>
+
+
+</div>
+<span id="resources"></span>
+<div class="scrollblock block-resources">
+
+== liens et ressources ==
+
+=== clients graphiques ===
+
+
+
+* [http://gitx.laullon.com/ GitX (L) (OSX, open source)]
+* [http://www.git-tower.com/ Tower (OSX)]
+* [http://www.sourcetreeapp.com/ Source Tree (OSX, free)]
+* [http://mac.github.com/ GitHub for Mac (OSX, free)]
+* [https://itunes.apple.com/gb/app/gitbox/id403388357?mt=12 GitBox (OSX)]
+* [https://code.google.com/p/gitextensions/ Git Extensions (WIN, open source)]
+
+
+
+=== guides ===
+
+
+
+* [http://book.git-scm.com/ Git Community Book]
+* [http://progit.org/book/ Pro Git]
+* [http://think-like-a-git.net/ Think like a git]
+* [http://help.github.com/ GitHub Help]
+* [http://marklodato.github.com/visual-git-guide/index-en.html A Visual Git Guide]
+
+
+
+
+</div>
+<div class="announcement">
+
+[http://frontify.com/?utm_source=gitguide&utm_campaign=founder ]
+
+</div>
+<span id="comments"></span>
